@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            text-align: center;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-image {
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        .tips {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: left;
+            margin-top: 30px;
+        }
+        .tip-item {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>图片URL测试</h1>
+        
+        <h2>当前使用的URL:</h2>
+        <p>https://vd3.bdstatic.com/mda-rhqek2dykave4uqn/1756117077/mda-rhqek2dykave4uqn00031123.jpg?for=bg</p>
+        
+        <h2>图片预览:</h2>
+        <img src="https://vd3.bdstatic.com/mda-rhqek2dykave4uqn/1756117077/mda-rhqek2dykave4uqn00031123.jpg?for=bg" alt="测试图片" class="test-image">
+        
+        <div class="tips">
+            <h3>解决方案:</h3>
+            <div class="tip-item">
+                <strong>1. 检查图片是否显示:</strong>
+                <ul>
+                    <li>如果图片在这里也不显示，说明URL无效或被阻止</li>
+                    <li>如果图片在这里显示，但在主页面不显示，说明可能是缓存问题</li>
+                </ul>
+            </div>
+            <div class="tip-item">
+                <strong>2. 清除浏览器缓存:</strong>
+                <ul>
+                    <li>Chrome: Ctrl+Shift+R (Windows/Linux) 或 Cmd+Shift+R (Mac)</li>
+                    <li>Firefox: Ctrl+F5 (Windows/Linux) 或 Cmd+Shift+R (Mac)</li>
+                    <li>Safari: Cmd+Option+R</li>
+                </ul>
+            </div>
+            <div class="tip-item">
+                <strong>3. 使用不同的图片URL:</strong>
+                <ul>
+                    <li>尝试使用其他来源的图片URL</li>
+                    <li>确保URL没有特殊字符或需要认证</li>
+                </ul>
+            </div>
+            <div class="tip-item">
+                <strong>4. 增加CSS样式优先级:</strong>
+                <ul>
+                    <li>可以在主页面的style-preview样式中添加 !important 标记</li>
+                    <li>例如: background-image: url('your-image.jpg') !important;</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

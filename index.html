@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI视频创作工具 - 文字输入，成片视频生成</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <i class="fas fa-video logo-icon"></i>
+                    <h1>AI视频创作工具</h1>
+                </div>
+                <p class="tagline">AI驱动，让创意瞬间成真</p>
+            </div>
+        </header>
+        
+        <main class="app-main">
+            <section class="input-section">
+                <h2 class="section-title"><i class="fas fa-edit title-icon"></i> 输入你的创意</h2>
+                <div class="prompt-container">
+                    <textarea id="videoPrompt" class="creative-prompt" placeholder="详细描述你想要的视频内容...
+例如：
+- 一段关于城市日出的短视频，展示繁忙都市从宁静到喧嚣的转变
+- 一个介绍健康饮食的教育视频，包含各种健康食品的制作过程
+- 一部宣传环保理念的动画短片，讲述大自然与人类的关系"></textarea>
+                </div>
+                
+                <!-- 图片风格选择 -->
+                <div class="style-selection">
+                    <h3 class="option-title"><i class="fas fa-palette"></i> 选择参考风格</h3>
+                    <div class="style-grid" id="styleGrid">
+                        <div class="style-option" data-style="realistic">
+                            <div class="style-preview">
+                                <img src="https://vd3.bdstatic.com/mda-rhqek2dykave4uqn/1756117077/mda-rhqek2dykave4uqn00031123.jpg?for=bg" alt="写实风格" class="style-image">
+                                <!-- 备选图片，当主图片无法加载时显示 -->
+                                <img src="https://picsum.photos/id/10/300/200" alt="写实风格备选" class="style-image-fallback" style="display: none;">
+                            </div>
+                            <span class="style-name">写实风格</span>
+                            <div class="style-check"><i class="fas fa-check"></i></div>
+                        </div>
+                        <div class="style-option" data-style="animation">
+                            <div class="style-preview">
+                                <img src="https://picsum.photos/id/20/300/200" alt="动画风格" class="style-image">
+                            </div>
+                            <span class="style-name">动画风格</span>
+                            <div class="style-check"><i class="fas fa-check"></i></div>
+                        </div>
+                        <div class="style-option" data-style="documentary">
+                            <div class="style-preview">
+                                <img src="https://picsum.photos/id/30/300/200" alt="纪录片风格" class="style-image">
+                            </div>
+                            <span class="style-name">纪录片风格</span>
+                            <div class="style-check"><i class="fas fa-check"></i></div>
+                        </div>
+                        <div class="style-option" data-style="cinematic">
+                            <div class="style-preview">
+                                <img src="https://picsum.photos/id/40/300/200" alt="电影风格" class="style-image">
+                            </div>
+                            <span class="style-name">电影风格</span>
+                            <div class="style-check"><i class="fas fa-check"></i></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 声音选择 -->
+                <div class="audio-selection">
+                    <h3 class="option-title"><i class="fas fa-music"></i> 选择背景音乐</h3>
+                    <div class="audio-options" id="audioOptions">
+                        <div class="audio-option" data-audio="soft">
+                            <div class="audio-icon"><i class="fas fa-volume-up"></i></div>
+                            <div class="audio-info">
+                                <div class="audio-name">轻柔音乐</div>
+                                <div class="audio-description">舒缓、优雅的背景音乐</div>
+                            </div>
+                            <button class="audio-preview-btn" data-audio="soft"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="audio-option" data-audio="upbeat">
+                            <div class="audio-icon"><i class="fas fa-volume-high"></i></div>
+                            <div class="audio-info">
+                                <div class="audio-name">欢快节奏</div>
+                                <div class="audio-description">活泼、动感的背景音乐</div>
+                            </div>
+                            <button class="audio-preview-btn" data-audio="upbeat"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="audio-option" data-audio="dramatic">
+                            <div class="audio-icon"><i class="fas fa-drum"></i></div>
+                            <div class="audio-info">
+                                <div class="audio-name">戏剧张力</div>
+                                <div class="audio-description">大气、有张力的背景音乐</div>
+                            </div>
+                            <button class="audio-preview-btn" data-audio="dramatic"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="audio-option" data-audio="none">
+                            <div class="audio-icon"><i class="fas fa-volume-mute"></i></div>
+                            <div class="audio-info">
+                                <div class="audio-name">无背景音乐</div>
+                                <div class="audio-description">仅保留原始音效</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 其他选项 -->
+                <div class="options-container">
+                    <div class="option-group">
+                        <label for="videoDuration">视频时长：</label>
+                        <select id="videoDuration">
+                            <option value="30">30秒</option>
+                            <option value="60">1分钟</option>
+                            <option value="120">2分钟</option>
+                            <option value="180">3分钟</option>
+                            <option value="300">5分钟</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label for="videoResolution">分辨率：</label>
+                        <select id="videoResolution">
+                            <option value="720">HD 720p</option>
+                            <option value="1080">Full HD 1080p</option>
+                            <option value="4k">4K</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="generate-container">
+                    <button id="generateBtn" class="generate-btn">
+                        <i class="fas fa-magic"></i> 生成视频
+                    </button>
+                    <div class="generation-tips">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>提示：描述越详细，生成的视频越符合您的预期</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 预览区域 -->
+            <div class="preview-section">
+                <h2 class="section-title"><i class="fas fa-play-circle title-icon"></i> 视频预览</h2>
+                
+                <!-- 视频预览容器 -->
+                <div id="previewContainer" class="preview-container">
+                    <div class="placeholder">
+                        <div class="placeholder-icon"><i class="fas fa-film"></i></div>
+                        <h3>等待创作灵感</h3>
+                        <p>输入你的创意描述，选择风格和音乐，然后点击"生成视频"按钮</p>
+                    </div>
+                </div>
+                
+                <!-- 状态显示 -->
+                <div id="statusContainer" class="status-container">
+                    <div class="status-indicator"></div>
+                    <div class="status-message">准备就绪</div>
+                </div>
+                
+                <!-- 操作按钮 -->
+                <div class="actions-container">
+                    <button id="downloadBtn" class="action-btn primary-btn" disabled>
+                        <i class="fas fa-download"></i> 下载视频
+                    </button>
+                    <button id="regenerateBtn" class="action-btn secondary-btn" disabled>
+                        <i class="fas fa-redo-alt"></i> 重新生成
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>© 2023 AI视频创作工具 | 让视频创作变得简单</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link"><i class="fas fa-question-circle"></i> 帮助中心</a>
+                    <a href="#" class="footer-link"><i class="fas fa-file-alt"></i> 使用条款</a>
+                    <a href="#" class="footer-link"><i class="fas fa-shield-alt"></i> 隐私政策</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- 音频预览元素 -->
+    <audio id="audioPreviewPlayer" preload="none">
+        <source src="https://sample-videos.com/audio/mp3/crowd-cheering.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
